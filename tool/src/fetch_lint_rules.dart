@@ -1,7 +1,8 @@
 import 'dart:convert';
 
 import 'package:http/http.dart';
-import 'package:tool/linter_rule.dart';
+
+import 'linter_rule.dart';
 
 Future<List<LinterRule>> fetchLinterRules(String dartVersion) async {
   final response = await get(

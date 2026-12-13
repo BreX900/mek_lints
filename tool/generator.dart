@@ -2,9 +2,10 @@ import 'dart:collection';
 import 'dart:io';
 
 import 'package:analyzer/error/error.dart';
-import 'package:tool/fetch_lint_rules.dart';
-import 'package:tool/linter_rule.dart';
 import 'package:yaml_edit/yaml_edit.dart';
+
+import 'src/fetch_lint_rules.dart';
+import 'src/linter_rule.dart';
 
 /// https://dart.dev/tools/linter-rules
 
