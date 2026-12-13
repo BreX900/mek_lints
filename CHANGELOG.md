@@ -1,3 +1,14 @@
+
+## 8.0.0
+
+- Raised the minimum Dart SDK version to `3.13.0`.
+- Enabled `async_return_with_no_await`, `empty_container_bodies`, `initialize_in_field_declaration`,
+  `no_dynamic_casts`, `no_raw_types`, `simple_directive_paths`, `unnecessary_const_in_enum_constructor`,
+  `unnecessary_primary_constructor_body`, `unnecessary_type_name_in_constructor`, and `use_declaring_parameters`
+  as Dart warnings.
+- Removed `avoid_futureor_void`, `avoid_null_checks_in_equality_operators`, `avoid_private_typedef_functions`,
+  and `use_if_null_to_convert_nulls_to_bools` from the Dart lint configuration.
+
 ## 7.0.0
 - enabled dart rules: `simplify_variable_pattern`, `var_with_no_type_annotation`
 - enabled dart package rules: `remove_deprecations_in_breaking_versions`

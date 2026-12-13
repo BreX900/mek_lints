@@ -15,6 +15,7 @@ const _dartRules = <String, DiagnosticSeverity?>{
   'always_specify_types': DiagnosticSeverity.NONE,
   'always_use_package_imports': null,
   'annotate_redeclares': null,
+  'async_return_with_no_await': null,
   'annotate_overrides': null,
   'avoid_annotating_with_dynamic': null,
   'avoid_bool_literals_in_conditional_expressions': null,
@@ -29,15 +30,12 @@ const _dartRules = <String, DiagnosticSeverity?>{
   'avoid_field_initializers_in_const_classes': null,
   'avoid_final_parameters': null,
   'avoid_function_literals_in_foreach_calls': null,
-  'avoid_futureor_void': null,
   'avoid_implementing_value_types': null,
   'avoid_init_to_null': null,
   'avoid_js_rounded_ints': DiagnosticSeverity.NONE,
   'avoid_multiple_declarations_per_line': null,
-  'avoid_null_checks_in_equality_operators': null,
   'avoid_positional_boolean_parameters': DiagnosticSeverity.INFO,
   'avoid_print': null,
-  'avoid_private_typedef_functions': null,
   'avoid_redundant_argument_values': null,
   'avoid_relative_lib_imports': null,
   'avoid_renaming_method_parameters': null,
@@ -77,12 +75,13 @@ const _dartRules = <String, DiagnosticSeverity?>{
   'document_ignores': DiagnosticSeverity.NONE,
   'empty_catches': null,
   'empty_constructor_bodies': null,
+  'empty_container_bodies': null,
   'empty_statements': null,
   'eol_at_end_of_file': null,
   'exhaustive_cases': null,
   'file_names': null,
   'hash_and_equals': null,
-  'implicit_reopen': DiagnosticSeverity.NONE, // Maybe...
+  'initialize_in_field_declaration': null,
   'invalid_case_patterns': null,
   'invalid_runtime_check_with_js_interop_types': DiagnosticSeverity.NONE,
   'implementation_imports': null,
@@ -101,9 +100,11 @@ const _dartRules = <String, DiagnosticSeverity?>{
   'no_default_cases': DiagnosticSeverity.NONE,
   'no_adjacent_strings_in_list': null,
   'no_duplicate_case_values': null,
+  'no_dynamic_casts': null,
   'no_leading_underscores_for_library_prefixes': DiagnosticSeverity.NONE,
   'no_leading_underscores_for_local_identifiers': null,
   'no_literal_bool_comparisons': null,
+  'no_raw_types': null,
   'no_runtimetype_tostring': null,
   'no_self_assignments': null,
   'no_wildcard_variable_uses': null,
@@ -114,7 +115,6 @@ const _dartRules = <String, DiagnosticSeverity?>{
   'omit_local_variable_types': null,
   'omit_obvious_local_variable_types': DiagnosticSeverity.NONE,
   'only_throw_errors': null,
-  'one_member_abstracts': DiagnosticSeverity.NONE,
   'omit_obvious_property_types': DiagnosticSeverity.NONE,
   'overridden_fields': null,
   // We should enable it?
@@ -134,7 +134,6 @@ const _dartRules = <String, DiagnosticSeverity?>{
   'prefer_final_fields': null,
   'prefer_final_in_for_each': null,
   'prefer_final_locals': null,
-  'prefer_final_parameters': DiagnosticSeverity.NONE,
   'prefer_for_elements_to_map_fromiterable': null,
   'prefer_foreach': null,
   'prefer_function_declarations_over_variables': null,
@@ -159,9 +158,9 @@ const _dartRules = <String, DiagnosticSeverity?>{
   'prefer_void_to_null': null,
   'provide_deprecation_message': null,
   'recursive_getters': null,
-  'require_trailing_commas':
-      DiagnosticSeverity.NONE, // Check in future versions
+  'require_trailing_commas': DiagnosticSeverity.NONE, // Check in future versions
   'secure_pubspec_urls': null,
+  'simple_directive_paths': null,
   'simplify_variable_pattern': null,
   'slash_for_doc_comments': null,
   'sort_constructors_first': DiagnosticSeverity.NONE,
@@ -185,6 +184,7 @@ const _dartRules = <String, DiagnosticSeverity?>{
   'unnecessary_breaks': null,
   'unnecessary_const': null,
   'unnecessary_constructor_name': null,
+  'unnecessary_const_in_enum_constructor': null,
   'unnecessary_final': DiagnosticSeverity.NONE,
   'unnecessary_getters_setters': null,
   'unnecessary_ignore': null,
@@ -199,22 +199,24 @@ const _dartRules = <String, DiagnosticSeverity?>{
   'unnecessary_nullable_for_final_variable_declarations': null,
   'unnecessary_overrides': null,
   'unnecessary_parenthesis': null,
+  'unnecessary_primary_constructor_body': null,
   'unnecessary_raw_strings': null,
   'unnecessary_statements': null,
   'unnecessary_string_escapes': null,
   'unnecessary_string_interpolations': null,
   'unnecessary_this': null,
   'unnecessary_to_list_in_spreads': null,
+  'unnecessary_type_name_in_constructor': null,
   'unnecessary_unawaited': DiagnosticSeverity.WARNING,
   'unnecessary_underscores': DiagnosticSeverity.NONE,
   'unreachable_from_main': null,
   'unrelated_type_equality_checks': null,
   'unsafe_html': null,
   'unsafe_variance': DiagnosticSeverity.NONE,
+  'use_declaring_parameters': null,
   'use_enums': null,
   'use_full_hex_values_for_flutter_colors': null,
   'use_function_type_syntax_for_parameters': null,
-  'use_if_null_to_convert_nulls_to_bools': null,
   'use_is_even_rather_than_modulo': null,
   'use_late_for_private_fields_and_variables': null,
   'use_named_constants': null,
@@ -258,7 +260,7 @@ const _dartPackageRules = <String, DiagnosticSeverity?>{
 const _flutterPackageRules = <String, DiagnosticSeverity?>{
   'diagnostic_describe_all_properties': DiagnosticSeverity.NONE,
 };
-const _allRules = {
+const _allRules = <String, DiagnosticSeverity?>{
   ..._dartRules,
   ..._flutterRules,
   ..._dartPackageRules,
@@ -269,38 +271,69 @@ const _disabledRules = ['unnecessary_final'];
 void main() async {
   print(Directory.current.path);
 
-  final rules = await fetchLinterRules('3.12.1');
-
-  final sdkRules = rules.where(
-    (e) => !e.state.isRemoved && !e.state.isDeprecated,
-  );
-  final sdkRuleNames = sdkRules.map((e) => e.name).toSet();
+  final rules = await fetchLinterRules('3.13.7');
+  final sdkRules = rules.where((e) => !e.state.isRemoved && !e.state.isDeprecated);
 
   _writeReadmeFile(sdkRules);
+
+  final removedRules = rules.where((e) {
+    return (e.state.isRemoved || e.state.isDeprecated) && _allRules.containsKey(e.name);
+  }).toList();
+  final discontinuedRules = _allRules.keys.where((ruleName) {
+    return rules.every((e) => e.name != ruleName);
+  }).toList();
+  if (removedRules.isNotEmpty && discontinuedRules.isNotEmpty) {
+    print(
+      'Please remove this rules:\n'
+      '${removedRules.map((e) => '  ${e.state.name} https://dart.dev/tools/linter-rules/${e.name}').join('\n')}\n'
+      '${discontinuedRules.join('\n')}',
+    );
+    exit(-1);
+  }
+
+  final missingRules = sdkRules.where((e) => !_allRules.containsKey(e.name)).toList();
+  if (missingRules.isNotEmpty) {
+    final requiredRules = missingRules.where((e) => !e.state.isExperimental).toList();
+    if (requiredRules.isNotEmpty) {
+      print(
+        'Missing rules:\n'
+        '${missingRules.map((e) => '  ${e.state.name} https://dart.dev/tools/linter-rules/${e.name}').join('\n')}',
+      );
+    }
+
+    final experimentalRules = missingRules.where((e) => e.state.isExperimental).toList();
+    if (experimentalRules.isNotEmpty) {
+      print(
+        'Disabled experimental rules:\n'
+        '${missingRules.map((e) => '  ${e.state.name} https://dart.dev/tools/linter-rules/${e.name}').join('\n')}',
+      );
+    }
+
+    if (requiredRules.isNotEmpty) exit(-1);
+  }
+
+  final experimentalRules = sdkRules.where((e) {
+    return _allRules.containsKey(e.name) && e.state.isExperimental;
+  }).toList();
+  if (experimentalRules.isNotEmpty) {
+    print(
+      'Enabled experimental rules:\n'
+      '${experimentalRules.map((e) => '  ${e.state.name} https://dart.dev/tools/linter-rules/${e.name}').join('\n')}',
+    );
+  }
 
   final sdkErrors = Map.fromEntries(
     diagnosticCodeValues.map((e) => MapEntry(e.lowerCaseName, e.severity)),
   );
 
-  final missingRules = sdkRuleNames
-      .where((e) => !_allRules.containsKey(e))
-      .toList();
-  if (missingRules.isNotEmpty) {
-    print('Missing rules: ${missingRules.map((e) => '\'$e\'').join(', ')}');
-    exit(-1);
-  }
-
-  Map<String, DiagnosticSeverity> filterErrors(
-    Map<String, DiagnosticSeverity?> customErrors,
-  ) {
+  Map<String, DiagnosticSeverity> filterErrors(Map<String, DiagnosticSeverity?> customErrors) {
     return Map.fromEntries(
       customErrors.entries.map((entry) {
         final sdkSeverity = sdkErrors[entry.key] ?? DiagnosticSeverity.NONE;
         final customSeverity = entry.value ?? DiagnosticSeverity.WARNING;
 
         if (customSeverity == DiagnosticSeverity.NONE) {
-          if (sdkSeverity != DiagnosticSeverity.NONE &&
-              !_disabledRules.contains(entry.key)) {
+          if (sdkSeverity != DiagnosticSeverity.NONE && !_disabledRules.contains(entry.key)) {
             print(
               'You should not disable this rule "${entry.key}" as it is active in the dart sdk.\n'
               'SDK: $sdkSeverity | CUSTOM: $customSeverity',
@@ -317,17 +350,9 @@ void main() async {
   }
 
   _writeFile(fileName: 'dart', errors: filterErrors(_dartRules));
-  _writeFile(
-    fileName: 'dart_package',
-    include: ['dart'],
-    errors: filterErrors(_dartPackageRules),
-  );
+  _writeFile(fileName: 'dart_package', include: ['dart'], errors: filterErrors(_dartPackageRules));
 
-  _writeFile(
-    fileName: 'flutter',
-    include: ['dart'],
-    errors: filterErrors(_flutterRules),
-  );
+  _writeFile(fileName: 'flutter', include: ['dart'], errors: filterErrors(_flutterRules));
   _writeFile(
     fileName: 'flutter_package',
     include: ['dart_package', 'flutter'],
@@ -367,57 +392,29 @@ void _writeReadmeFile(Iterable<LinterRule> sdkRules) {
   final file = File('RULES.md');
   final buffer = StringBuffer();
 
-  _writeRulesTable(
-    buffer,
-    'Dart',
-    sdkRules.where((e) => _dartRules.containsKey(e.name)),
-  );
-  _writeRulesTable(
-    buffer,
-    'Package',
-    sdkRules.where((e) => _dartPackageRules.containsKey(e.name)),
-  );
-  _writeRulesTable(
-    buffer,
-    'Flutter',
-    sdkRules.where((e) => _flutterRules.containsKey(e.name)),
-  );
+  _writeRulesTable(buffer, 'Dart', sdkRules.where((e) => _dartRules.containsKey(e.name)));
+  _writeRulesTable(buffer, 'Package', sdkRules.where((e) => _dartPackageRules.containsKey(e.name)));
+  _writeRulesTable(buffer, 'Flutter', sdkRules.where((e) => _flutterRules.containsKey(e.name)));
   _writeRulesTable(
     buffer,
     'Package',
     sdkRules.where((e) => _flutterPackageRules.containsKey(e.name)),
   );
-  _writeRulesTable(
-    buffer,
-    'Unknown',
-    sdkRules.where((e) => !_allRules.containsKey(e.name)),
-  );
+  _writeRulesTable(buffer, 'Unknown', sdkRules.where((e) => !_allRules.containsKey(e.name)));
 
   file.writeAsStringSync('$buffer');
 }
 
-void _writeRulesTable(
-  StringSink buffer,
-  String name,
-  Iterable<LinterRule> sdkRules,
-) {
+void _writeRulesTable(StringSink buffer, String name, Iterable<LinterRule> sdkRules) {
   final rows = sdkRules.map((sdkRule) {
     final severity = _allRules[sdkRule.name] ?? DiagnosticSeverity.WARNING;
     final url = 'https://dart.dev/tools/linter-rules/${sdkRule.name}';
-    return <String>[
-      '[${sdkRule.name}]($url)',
-      '$severity',
-      sdkRule.description,
-    ];
+    return <String>['[${sdkRule.name}]($url)', '$severity', sdkRule.description];
   });
   _writeTable(buffer, name, rows);
 }
 
-void _writeTable(
-  StringSink buffer,
-  String name,
-  Iterable<Iterable<String>> rows,
-) {
+void _writeTable(StringSink buffer, String name, Iterable<Iterable<String>> rows) {
   buffer.writeln('## $name');
   buffer.writeln();
 

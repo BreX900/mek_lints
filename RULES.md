@@ -9,6 +9,7 @@
 | [always_use_package_imports](https://dart.dev/tools/linter-rules/always_use_package_imports) | WARNING | Avoid relative imports for files in `lib/`. |
 | [annotate_overrides](https://dart.dev/tools/linter-rules/annotate_overrides) | WARNING | Annotate overridden members. |
 | [annotate_redeclares](https://dart.dev/tools/linter-rules/annotate_redeclares) | WARNING | Annotate redeclared members. |
+| [async_return_with_no_await](https://dart.dev/tools/linter-rules/async_return_with_no_await) | WARNING | Return with no await. |
 | [avoid_annotating_with_dynamic](https://dart.dev/tools/linter-rules/avoid_annotating_with_dynamic) | WARNING | Avoid annotating with `dynamic` when not required. |
 | [avoid_bool_literals_in_conditional_expressions](https://dart.dev/tools/linter-rules/avoid_bool_literals_in_conditional_expressions) | WARNING | Avoid `bool` literals in conditional expressions. |
 | [avoid_catches_without_on_clauses](https://dart.dev/tools/linter-rules/avoid_catches_without_on_clauses) | NONE | Avoid catches without on clauses. |
@@ -22,14 +23,12 @@
 | [avoid_field_initializers_in_const_classes](https://dart.dev/tools/linter-rules/avoid_field_initializers_in_const_classes) | WARNING | Avoid field initializers in const classes. |
 | [avoid_final_parameters](https://dart.dev/tools/linter-rules/avoid_final_parameters) | WARNING | Avoid `final` for parameter declarations. |
 | [avoid_function_literals_in_foreach_calls](https://dart.dev/tools/linter-rules/avoid_function_literals_in_foreach_calls) | WARNING | Avoid using `forEach` with a function literal. |
-| [avoid_futureor_void](https://dart.dev/tools/linter-rules/avoid_futureor_void) | WARNING | Avoid using 'FutureOr<void>' as the type of a result. |
 | [avoid_implementing_value_types](https://dart.dev/tools/linter-rules/avoid_implementing_value_types) | WARNING | Don't implement classes that override `==`. |
 | [avoid_init_to_null](https://dart.dev/tools/linter-rules/avoid_init_to_null) | WARNING | Don't explicitly initialize variables to `null`. |
 | [avoid_js_rounded_ints](https://dart.dev/tools/linter-rules/avoid_js_rounded_ints) | NONE | Avoid JavaScript rounded ints. |
 | [avoid_multiple_declarations_per_line](https://dart.dev/tools/linter-rules/avoid_multiple_declarations_per_line) | WARNING | Don't declare multiple variables on a single line. |
 | [avoid_positional_boolean_parameters](https://dart.dev/tools/linter-rules/avoid_positional_boolean_parameters) | INFO | Avoid positional boolean parameters. |
 | [avoid_print](https://dart.dev/tools/linter-rules/avoid_print) | WARNING | Avoid `print` calls in production code. |
-| [avoid_private_typedef_functions](https://dart.dev/tools/linter-rules/avoid_private_typedef_functions) | WARNING | Avoid private typedef functions. |
 | [avoid_redundant_argument_values](https://dart.dev/tools/linter-rules/avoid_redundant_argument_values) | WARNING | Avoid redundant argument values. |
 | [avoid_relative_lib_imports](https://dart.dev/tools/linter-rules/avoid_relative_lib_imports) | WARNING | Avoid relative imports for files in `lib/`. |
 | [avoid_renaming_method_parameters](https://dart.dev/tools/linter-rules/avoid_renaming_method_parameters) | WARNING | Don't rename parameters of overridden methods. |
@@ -68,6 +67,7 @@
 | [document_ignores](https://dart.dev/tools/linter-rules/document_ignores) | NONE | Document ignore comments. |
 | [empty_catches](https://dart.dev/tools/linter-rules/empty_catches) | WARNING | Avoid empty catch blocks. |
 | [empty_constructor_bodies](https://dart.dev/tools/linter-rules/empty_constructor_bodies) | WARNING | Use `;` instead of `{}` for empty constructor bodies. |
+| [empty_container_bodies](https://dart.dev/tools/linter-rules/empty_container_bodies) | WARNING | Use `;` instead of `{}` for empty container bodies. |
 | [empty_statements](https://dart.dev/tools/linter-rules/empty_statements) | WARNING | Avoid empty statements. |
 | [eol_at_end_of_file](https://dart.dev/tools/linter-rules/eol_at_end_of_file) | WARNING | Put a single newline at end of file. |
 | [exhaustive_cases](https://dart.dev/tools/linter-rules/exhaustive_cases) | WARNING | Define case clauses for all constants in enum-like classes. |
@@ -75,7 +75,7 @@
 | [hash_and_equals](https://dart.dev/tools/linter-rules/hash_and_equals) | WARNING | Always override `hashCode` if overriding `==`. |
 | [implementation_imports](https://dart.dev/tools/linter-rules/implementation_imports) | WARNING | Don't import implementation files from another package. |
 | [implicit_call_tearoffs](https://dart.dev/tools/linter-rules/implicit_call_tearoffs) | NONE | Explicitly tear-off `call` methods when using an object as a Function. |
-| [implicit_reopen](https://dart.dev/tools/linter-rules/implicit_reopen) | NONE | Don't implicitly reopen classes. |
+| [initialize_in_field_declaration](https://dart.dev/tools/linter-rules/initialize_in_field_declaration) | WARNING | Initialize the field in the field's initializer. |
 | [invalid_case_patterns](https://dart.dev/tools/linter-rules/invalid_case_patterns) | WARNING | Use case expressions that are valid in Dart 3.0. |
 | [invalid_runtime_check_with_js_interop_types](https://dart.dev/tools/linter-rules/invalid_runtime_check_with_js_interop_types) | NONE | Avoid runtime type tests with JS interop types where the result may not be platform-consistent. |
 | [join_return_with_assignment](https://dart.dev/tools/linter-rules/join_return_with_assignment) | WARNING | Join return statement with assignment when possible. |
@@ -92,9 +92,11 @@
 | [no_adjacent_strings_in_list](https://dart.dev/tools/linter-rules/no_adjacent_strings_in_list) | WARNING | Don't use adjacent strings in list. |
 | [no_default_cases](https://dart.dev/tools/linter-rules/no_default_cases) | NONE | No default cases. |
 | [no_duplicate_case_values](https://dart.dev/tools/linter-rules/no_duplicate_case_values) | WARNING | Don't use more than one case with same value. |
+| [no_dynamic_casts](https://dart.dev/tools/linter-rules/no_dynamic_casts) | WARNING | Avoid implicit casts from `dynamic`. |
 | [no_leading_underscores_for_library_prefixes](https://dart.dev/tools/linter-rules/no_leading_underscores_for_library_prefixes) | NONE | Avoid leading underscores for library prefixes. |
 | [no_leading_underscores_for_local_identifiers](https://dart.dev/tools/linter-rules/no_leading_underscores_for_local_identifiers) | WARNING | Avoid leading underscores for local identifiers. |
 | [no_literal_bool_comparisons](https://dart.dev/tools/linter-rules/no_literal_bool_comparisons) | WARNING | Don't compare boolean expressions to boolean literals. |
+| [no_raw_types](https://dart.dev/tools/linter-rules/no_raw_types) | WARNING | Avoid raw types. |
 | [no_runtimetype_tostring](https://dart.dev/tools/linter-rules/no_runtimetype_tostring) | WARNING | Avoid calling `toString()` on `runtimeType`. |
 | [no_self_assignments](https://dart.dev/tools/linter-rules/no_self_assignments) | WARNING | Don't assign a variable to itself. |
 | [no_wildcard_variable_uses](https://dart.dev/tools/linter-rules/no_wildcard_variable_uses) | WARNING | Don't use wildcard parameters or variables. |
@@ -105,7 +107,6 @@
 | [omit_local_variable_types](https://dart.dev/tools/linter-rules/omit_local_variable_types) | WARNING | Omit type annotations for local variables. |
 | [omit_obvious_local_variable_types](https://dart.dev/tools/linter-rules/omit_obvious_local_variable_types) | NONE | Omit obvious type annotations for local variables. |
 | [omit_obvious_property_types](https://dart.dev/tools/linter-rules/omit_obvious_property_types) | NONE | Omit obvious type annotations for top-level and static variables. |
-| [one_member_abstracts](https://dart.dev/tools/linter-rules/one_member_abstracts) | NONE | Avoid defining a one-member abstract class when a simple function will do. |
 | [only_throw_errors](https://dart.dev/tools/linter-rules/only_throw_errors) | WARNING | Only throw instances of classes extending either Exception or Error. |
 | [overridden_fields](https://dart.dev/tools/linter-rules/overridden_fields) | WARNING | Don't override fields. |
 | [parameter_assignments](https://dart.dev/tools/linter-rules/parameter_assignments) | NONE | Don't reassign references to parameters of functions or methods. |
@@ -150,6 +151,7 @@
 | [recursive_getters](https://dart.dev/tools/linter-rules/recursive_getters) | WARNING | Property getter recursively returns itself. |
 | [require_trailing_commas](https://dart.dev/tools/linter-rules/require_trailing_commas) | NONE | Use trailing commas for all parameter lists and argument lists. |
 | [secure_pubspec_urls](https://dart.dev/tools/linter-rules/secure_pubspec_urls) | WARNING | Use secure urls in `pubspec.yaml`. |
+| [simple_directive_paths](https://dart.dev/tools/linter-rules/simple_directive_paths) | WARNING | Use simple directive paths. |
 | [simplify_variable_pattern](https://dart.dev/tools/linter-rules/simplify_variable_pattern) | WARNING | Avoid unnecessary member names in variable patterns. |
 | [slash_for_doc_comments](https://dart.dev/tools/linter-rules/slash_for_doc_comments) | WARNING | Prefer using `///` for doc comments. |
 | [sort_constructors_first](https://dart.dev/tools/linter-rules/sort_constructors_first) | NONE | Sort constructor declarations before other members. |
@@ -172,6 +174,7 @@
 | [unnecessary_brace_in_string_interps](https://dart.dev/tools/linter-rules/unnecessary_brace_in_string_interps) | WARNING | Avoid using braces in interpolation when not needed. |
 | [unnecessary_breaks](https://dart.dev/tools/linter-rules/unnecessary_breaks) | WARNING | Don't use explicit `break`s when a break is implied. |
 | [unnecessary_const](https://dart.dev/tools/linter-rules/unnecessary_const) | WARNING | Avoid `const` keyword. |
+| [unnecessary_const_in_enum_constructor](https://dart.dev/tools/linter-rules/unnecessary_const_in_enum_constructor) | WARNING | Don't use an explicit `const` in a generative enum constructor. |
 | [unnecessary_constructor_name](https://dart.dev/tools/linter-rules/unnecessary_constructor_name) | WARNING | Unnecessary `.new` constructor name. |
 | [unnecessary_final](https://dart.dev/tools/linter-rules/unnecessary_final) | NONE | Don't use `final` for local variables. |
 | [unnecessary_getters_setters](https://dart.dev/tools/linter-rules/unnecessary_getters_setters) | WARNING | Avoid wrapping fields in getters and setters just to be "safe". |
@@ -187,17 +190,20 @@
 | [unnecessary_nullable_for_final_variable_declarations](https://dart.dev/tools/linter-rules/unnecessary_nullable_for_final_variable_declarations) | WARNING | Use a non-nullable type for a final variable initialized with a non-nullable value. |
 | [unnecessary_overrides](https://dart.dev/tools/linter-rules/unnecessary_overrides) | WARNING | Don't override a method to do a super method invocation with the same parameters. |
 | [unnecessary_parenthesis](https://dart.dev/tools/linter-rules/unnecessary_parenthesis) | WARNING | Unnecessary parentheses can be removed. |
+| [unnecessary_primary_constructor_body](https://dart.dev/tools/linter-rules/unnecessary_primary_constructor_body) | WARNING | Unnecessary primary constructor bodies can be removed. |
 | [unnecessary_raw_strings](https://dart.dev/tools/linter-rules/unnecessary_raw_strings) | WARNING | Unnecessary raw string. |
 | [unnecessary_statements](https://dart.dev/tools/linter-rules/unnecessary_statements) | WARNING | Avoid using unnecessary statements. |
 | [unnecessary_string_escapes](https://dart.dev/tools/linter-rules/unnecessary_string_escapes) | WARNING | Remove unnecessary backslashes in strings. |
 | [unnecessary_string_interpolations](https://dart.dev/tools/linter-rules/unnecessary_string_interpolations) | WARNING | Unnecessary string interpolation. |
 | [unnecessary_this](https://dart.dev/tools/linter-rules/unnecessary_this) | WARNING | Don't access members with `this` unless avoiding shadowing. |
 | [unnecessary_to_list_in_spreads](https://dart.dev/tools/linter-rules/unnecessary_to_list_in_spreads) | WARNING | Unnecessary `toList()` in spreads. |
+| [unnecessary_type_name_in_constructor](https://dart.dev/tools/linter-rules/unnecessary_type_name_in_constructor) | WARNING | Don't use an explicit type name in a constructor. |
 | [unnecessary_unawaited](https://dart.dev/tools/linter-rules/unnecessary_unawaited) | WARNING | Unnecessary use of 'unawaited'. |
 | [unnecessary_underscores](https://dart.dev/tools/linter-rules/unnecessary_underscores) | NONE | Unnecessary underscores can be removed. |
 | [unreachable_from_main](https://dart.dev/tools/linter-rules/unreachable_from_main) | WARNING | Unreachable top-level members in executable libraries. |
 | [unrelated_type_equality_checks](https://dart.dev/tools/linter-rules/unrelated_type_equality_checks) | WARNING | Equality operator `==` invocation with references of unrelated types. |
 | [unsafe_variance](https://dart.dev/tools/linter-rules/unsafe_variance) | NONE | Unsafe type: Has a type variable in a non-covariant position. |
+| [use_declaring_parameters](https://dart.dev/tools/linter-rules/use_declaring_parameters) | WARNING | Use a declaring parameter. |
 | [use_enums](https://dart.dev/tools/linter-rules/use_enums) | WARNING | Use enums rather than classes that behave like enums. |
 | [use_full_hex_values_for_flutter_colors](https://dart.dev/tools/linter-rules/use_full_hex_values_for_flutter_colors) | WARNING | Prefer an 8-digit hexadecimal integer (for example, 0xFFFFFFFF) to instantiate a Color. |
 | [use_function_type_syntax_for_parameters](https://dart.dev/tools/linter-rules/use_function_type_syntax_for_parameters) | WARNING | Use generic function type syntax for parameters. |
@@ -256,4 +262,7 @@
 
 | NAME | SCOPE | SEVERITY | DESCRIPTION |
 | ---- | ----- | -------- | ----------- |
+| [avoid_futureor_void](https://dart.dev/tools/linter-rules/avoid_futureor_void) | WARNING | Avoid using 'FutureOr<void>' as the type of a result. |
+| [implicit_reopen](https://dart.dev/tools/linter-rules/implicit_reopen) | WARNING | Don't implicitly reopen classes. |
+| [use_primary_constructors](https://dart.dev/tools/linter-rules/use_primary_constructors) | WARNING | Use a primary constructor. |
 
